@@ -1,278 +1,338 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>FAIRNESS 2027 — 3rd International Workshop on Fairness in Software Systems</title>
 <meta name="description" content="FAIRNESS 2027: 3rd International Workshop on Fairness in Software Systems, co-located with SANER 2027.">
 <link rel="icon" type="image/png" href="images/fairness_logo.png">
-<script src="https://cdn.tailwindcss.com"></script>
-<script>tailwind.config = { darkMode: 'class' }</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-  body{font-family:'Inter',sans-serif;}
-  .grain{background-image:radial-gradient(circle at 1px 1px, rgba(255,255,255,0.035) 1px, transparent 0);background-size:22px 22px;}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+
+<!-- Design system. tokens.css holds every value (colour, type, space, motion); style.css holds
+     the base rules and the .u-* components. Edit those, not this file, for anything visual. -->
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/style.css">
+
+<!-- Tailwind Play CDN, then its config. The config MUST stay immediately after the CDN script
+     and MUST NOT get defer/async — see the header of js/tailwind-config.js for why. -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="js/tailwind-config.js"></script>
 </head>
-<body class="relative min-h-screen overflow-x-hidden bg-gray-900 text-gray-100">
+<body>
 
-  <div class="pointer-events-none absolute inset-0 -z-10 grain"></div>
-  <div class="pointer-events-none absolute inset-0 -z-10">
-    <div class="absolute left-[-80px] top-16 h-72 w-72 rounded-full bg-purple-700/20 blur-3xl"></div>
-    <div class="absolute right-[-40px] top-[28%] h-80 w-80 rounded-full bg-fuchsia-700/10 blur-3xl"></div>
-    <div class="absolute left-[10%] bottom-[5%] h-72 w-72 rounded-full bg-purple-800/10 blur-3xl"></div>
-  </div>
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-md focus:top-md focus:z-sticky focus:bg-accent focus:px-md focus:py-xs focus:font-medium focus:text-accent-ink">Skip to content</a>
 
-  <!-- Header -->
-  <header class="sticky top-0 z-20 border-b border-gray-800 bg-gray-900/80 backdrop-blur-sm">
-    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
-      <a href="#" class="flex items-center gap-2 text-xl font-bold tracking-tight">
-        <img src="images/fairness_logo.png" alt="FAIRNESS logo" class="h-8 w-8 object-contain">
-        FAIRNESS<span class="text-purple-400">27</span>
+  <!-- Header · N6 Newspaper masthead -->
+  <header class="border-b border-rule bg-paper/95 backdrop-blur-sm md:sticky md:top-0 md:z-sticky">
+    <div class="mx-auto w-full max-w-page px-gutter pb-sm pt-lg">
+      <a href="#" class="mx-auto flex w-fit items-center gap-sm font-display text-xl font-bold leading-none tracking-tight text-ink">
+        <img src="images/fairness_logo.png" alt="FAIRNESS logo" width="36" height="36" class="u-logo h-9 w-9 shrink-0">
+        <span>FAIRNESS<span class="text-accent">27</span></span>
       </a>
-      <nav class="hidden gap-8 text-sm font-semibold uppercase tracking-wide text-gray-400 sm:flex">
-        <a href="#about" class="hover:text-purple-400 transition">About</a>
-        <a href="#topics" class="hover:text-purple-400 transition">Topics</a>
-        <a href="#dates" class="hover:text-purple-400 transition">Dates</a>
-        <a href="#submit" class="hover:text-purple-400 transition">Submit</a>
-        <a href="#organizers" class="hover:text-purple-400 transition">Organizers</a>
-        <a href="#program-committee" class="hover:text-purple-400 transition">PC</a>
+      <nav aria-label="Primary" class="mt-md">
+        <ul class="flex flex-wrap items-center justify-center gap-x-lg gap-y-2xs text-xs uppercase">
+          <li><a href="#about" class="u-navlink">About</a></li>
+          <li><a href="#topics" class="u-navlink">Topics</a></li>
+          <li><a href="#dates" class="u-navlink">Dates</a></li>
+          <li><a href="#submit" class="u-navlink">Submit</a></li>
+          <li><a href="#organizers" class="u-navlink">Organizers</a></li>
+          <li><a href="#program-committee" class="u-navlink">PC</a></li>
+        </ul>
       </nav>
     </div>
+    <div aria-hidden="true" class="mx-auto h-2xs max-w-page border-y border-rule"></div>
   </header>
 
-  <main class="mx-auto max-w-7xl px-4 pb-16 pt-14 sm:px-6 lg:px-8">
+  <main id="main">
 
-    <!-- Hero / About -->
-    <section id="about" class="rounded-3xl border border-gray-800 bg-gradient-to-br from-gray-800/80 to-purple-950/30 p-7 shadow-sm sm:p-10">
-      <img src="images/fairness_logo.png" alt="FAIRNESS logo" class="mx-auto h-28 w-28 object-contain sm:h-36 sm:w-36">
-      <p class="mt-4 text-center text-xs font-semibold uppercase tracking-[0.18em] text-purple-400">3rd edition · Co-Located with SANER 2027</p>
-      <h1 class="mt-3 text-center text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl">
-        FAIRNESS 2027: 3rd International Workshop on Fairness in Software Systems
-      </h1>
-      <div class="mx-auto mt-6 max-w-3xl space-y-4 text-center text-gray-300">
-        <p>Software fairness is the practice of ensuring systems, algorithms, and their outcomes are just and unbiased across groups of people, regardless of race, gender, ethnicity, or socioeconomic status. As software increasingly mediates work, education, and public life &mdash; and as <span class="font-semibold text-purple-300">large language models</span> and autonomous coding agents take on greater roles in building that software &mdash; understanding and mitigating bias throughout the development lifecycle has become a first-order concern for the field.</p>
-        <p>FAIRNESS brings together academics, industrial researchers, and practitioners to exchange experiences, solutions, and new ideas on methods, techniques, and tools for advancing software fairness, from bias detection in ML models to fairness debt and the emerging challenges of <span class="font-semibold text-purple-300">agentic, LLM-based systems</span>.</p>
-      </div>
-      <div class="mt-8 flex flex-wrap justify-center gap-3">
-        <span class="rounded-full bg-purple-900/40 px-4 py-2 text-sm font-medium text-purple-300 border border-purple-800/60">Richmond, Virginia, USA</span>
-        <span class="rounded-full bg-purple-900/40 px-4 py-2 text-sm font-medium text-purple-300 border border-purple-800/60">Co-located with SANER 2027</span>
-        <span class="rounded-full bg-purple-900/40 px-4 py-2 text-sm font-medium text-purple-300 border border-purple-800/60">Abstract deadline: 19 Oct 2026</span>
+    <!-- Photo fold 1 · H6 Photographic (full-bleed, text below — the image edge is the divider) -->
+    <section id="about">
+      <picture class="block">
+        <source media="(min-width: 48rem)" srcset="images/background_landscape.webp">
+        <img src="images/background_portrait.webp"
+             alt="Sunlit concrete arches of a bridge receding over a rocky river, with the Richmond, Virginia skyline beyond."
+             width="1600" height="2400" fetchpriority="high" decoding="async"
+             class="block h-[52svh] min-h-[17rem] w-full object-cover object-center md:h-[44svh] lg:h-[38svh]">
+      </picture>
+
+      <div class="mx-auto w-full max-w-page px-gutter pb-2xl pt-xl">
+        <img src="images/fairness_logo.png" alt="" width="72" height="72" class="u-logo h-[72px] w-[72px]">
+        <p class="mt-lg text-xs uppercase text-accent">3rd edition &middot; Co-Located with SANER 2027</p>
+        <h1 class="mt-sm font-display font-bold">
+          <span class="block text-display-s">FAIRNESS 2027</span>
+          <span class="sr-only">: </span>
+          <span class="mt-xs block max-w-[30ch] text-xl font-normal text-ink-2">3rd International Workshop on Fairness in Software Systems</span>
+        </h1>
       </div>
     </section>
 
-    <!-- Submission link callout -->
-    <!-- TODO: replace # with the actual submission URL 
+    <!-- Meta strip under the lead photograph. Kept deliberately quiet — a tracked 12.8px
+         uppercase row, with only the date carrying accent. The louder 20px key-facts band
+         tried in rev 4 was reverted by request; emphasis for key info lives in the timeline
+         and the page limits instead. Don't reintroduce it. -->
+    <div class="border-y border-rule">
+      <ul class="mx-auto flex w-full max-w-page flex-wrap items-baseline gap-x-xl gap-y-xs px-gutter py-md text-xs uppercase text-muted">
+        <li>Richmond, Virginia, USA</li>
+        <li>Co-located with SANER 2027</li>
+        <li>Abstract deadline:
+          <span class="text-sm font-medium normal-case tracking-normal text-accent u-tnum">19 Oct 2026</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Text fold · the lede -->
+    <section aria-label="About the workshop" class="mx-auto w-full max-w-page px-gutter pb-3xl pt-2xl">
+      <!-- Flush to the page gutter, capped at 65ch. Deliberately NOT indented into a grid
+           column — every other section is flush left, so an indent here read as a mistake. -->
+      <div class="max-w-measure space-y-lg text-md text-ink-2">
+        <p>Software fairness is the practice of ensuring systems, algorithms, and their outcomes are just and unbiased across groups of people, regardless of race, gender, ethnicity, or socioeconomic status. As software increasingly mediates work, education, and public life &mdash; and as <strong class="font-medium text-ink">large language models</strong> and autonomous coding agents take on greater roles in building that software &mdash; understanding and mitigating bias throughout the development lifecycle has become a first-order concern for the field.</p>
+        <p>FAIRNESS brings together academics, industrial researchers, and practitioners to exchange experiences, solutions, and new ideas on methods, techniques, and tools for advancing software fairness, from bias detection in ML models to fairness debt and the emerging challenges of <strong class="font-medium text-ink">agentic, LLM-based systems</strong>.</p>
+      </div>
+    </section>
+
+    <!-- TODO: replace # with the actual submission URL
     <section class="mt-6 flex flex-col items-center justify-between gap-3 rounded-2xl border border-purple-700 bg-purple-900/30 px-6 py-4 shadow-sm sm:flex-row">
       <p class="text-sm font-semibold text-purple-200">Ready to submit your paper?</p>
       <a href="#" class="rounded-full bg-purple-500 px-5 py-2 text-sm font-bold text-white shadow transition hover:bg-purple-400">Submit here &rarr;</a>
     </section>
 -->
-    <!-- Topics -->
-    <section id="topics" class="mt-6 rounded-3xl border border-gray-800 bg-gray-800/60 p-6 shadow-sm sm:p-8">
-      <div class="mb-5 flex items-center justify-between gap-4">
-        <h2 class="text-lg font-semibold">Topics of interest (not limited to)</h2>
-        <span class="text-xs font-medium uppercase tracking-wide text-gray-500">10 areas</span>
+
+    <!-- Topics · F1 Bento grid -->
+    <section id="topics" class="mx-auto w-full max-w-page px-gutter pb-2xl pt-3xl">
+      <div>
+        <span aria-hidden="true" class="block h-3xs w-lg bg-accent"></span>
+        <h2 class="mt-sm font-display text-xl font-bold">Topics of interest (not limited to)</h2>
+        <p class="mt-2xs text-xs uppercase text-muted">10 areas</p>
       </div>
-      <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        <div class="group rounded-2xl border border-gray-700 p-4 transition hover:-translate-y-0.5 hover:border-purple-800 hover:bg-purple-950/20">
-          <span class="rounded-full bg-purple-900/40 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-purple-300">01</span>
-          <h3 class="mt-3 text-sm font-semibold text-gray-100">Bias in ML models</h3>
-          <p class="mt-1 text-xs text-gray-400">Detecting and mitigating bias in training data and deployed systems.</p>
-        </div>
-        <div class="group rounded-2xl border border-gray-700 p-4 transition hover:-translate-y-0.5 hover:border-purple-800 hover:bg-purple-950/20">
-          <span class="rounded-full bg-purple-900/40 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-purple-300">02</span>
-          <h3 class="mt-3 text-sm font-semibold text-gray-100">Fairness in AI and ML</h3>
-          <p class="mt-1 text-xs text-gray-400">Definitions, metrics, and fairness-aware algorithms.</p>
-        </div>
-        <div class="group rounded-2xl border border-gray-700 p-4 transition hover:-translate-y-0.5 hover:border-purple-800 hover:bg-purple-950/20">
-          <span class="rounded-full bg-purple-900/40 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-purple-300">03</span>
-          <h3 class="mt-3 text-sm font-semibold text-gray-100">Ethical implications</h3>
-          <p class="mt-1 text-xs text-gray-400">Ethical considerations and societal impact of unfair software.</p>
-        </div>
-        <div class="group rounded-2xl border border-gray-700 p-4 transition hover:-translate-y-0.5 hover:border-purple-800 hover:bg-purple-950/20">
-          <span class="rounded-full bg-purple-900/40 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-purple-300">04</span>
-          <h3 class="mt-3 text-sm font-semibold text-gray-100">Transparency and accountability</h3>
-          <p class="mt-1 text-xs text-gray-400">Explainability, auditing, and accountability mechanisms.</p>
-        </div>
-        <div class="group rounded-2xl border border-gray-700 p-4 transition hover:-translate-y-0.5 hover:border-purple-800 hover:bg-purple-950/20">
-          <span class="rounded-full bg-purple-900/40 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-purple-300">05</span>
-          <h3 class="mt-3 text-sm font-semibold text-gray-100">Data collection and preprocessing</h3>
-          <p class="mt-1 text-xs text-gray-400">Unbiased, representative data and fairness-aware preprocessing.</p>
-        </div>
-        <div class="group rounded-2xl border border-gray-700 p-4 transition hover:-translate-y-0.5 hover:border-purple-800 hover:bg-purple-950/20">
-          <span class="rounded-full bg-purple-900/40 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-purple-300">06</span>
-          <h3 class="mt-3 text-sm font-semibold text-gray-100">Fairness in HCI</h3>
-          <p class="mt-1 text-xs text-gray-400">Inclusive interface design and user trust in fair AI.</p>
-        </div>
-        <div class="group rounded-2xl border border-gray-700 p-4 transition hover:-translate-y-0.5 hover:border-purple-800 hover:bg-purple-950/20">
-          <span class="rounded-full bg-purple-900/40 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-purple-300">07</span>
-          <h3 class="mt-3 text-sm font-semibold text-gray-100">Fairness in the SDLC</h3>
-          <p class="mt-1 text-xs text-gray-400">Integrating fairness checks across the development process.</p>
-        </div>
-        <div class="group rounded-2xl border border-gray-700 p-4 transition hover:-translate-y-0.5 hover:border-purple-800 hover:bg-purple-950/20">
-          <span class="rounded-full bg-purple-900/40 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-purple-300">08</span>
-          <h3 class="mt-3 text-sm font-semibold text-gray-100">Evaluating and benchmarking fairness</h3>
-          <p class="mt-1 text-xs text-gray-400">Datasets, benchmarks, and comparative studies.</p>
-        </div>
-        <div class="group rounded-2xl border border-gray-700 p-4 transition hover:-translate-y-0.5 hover:border-purple-800 hover:bg-purple-950/20">
-          <span class="rounded-full bg-purple-900/40 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-purple-300">09</span>
-          <h3 class="mt-3 text-sm font-semibold text-gray-100">Software fairness debt</h3>
-          <p class="mt-1 text-xs text-gray-400">Measuring, managing, and remediating fairness debt.</p>
-        </div>
-        <div class="group rounded-2xl border border-gray-700 p-4 transition hover:-translate-y-0.5 hover:border-purple-800 hover:bg-purple-950/20">
-          <span class="rounded-full bg-purple-900/40 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-purple-300">10</span>
-          <h3 class="mt-3 text-sm font-semibold text-gray-100">Fairness in LLM-based and agentic systems</h3>
-          <p class="mt-1 text-xs text-gray-400">Bias in coding/requirements agents and multi-agent decision-making.</p>
-        </div>
-      </div>
+
+      <!-- F1 Bento · tiles=10, spans=irregular, border=hairline-all.
+           Row rhythm at 64rem: 2+1 / 1+2 / 1+1+1 / 2+1 / 3. The run of three singles breaks
+           the alternation so it doesn't settle into a pattern; tile 10 takes the full width as
+           the finale. Every tile's heading is the same size — span is the only thing that varies. -->
+      <ol class="mt-xl grid gap-md u-tnum md:grid-cols-2 lg:grid-cols-3">
+        <li class="border border-rule p-lg md:col-span-2 lg:col-span-2">
+          <span class="text-sm tracking-widest text-muted">01</span>
+          <h3 class="mt-sm font-display text-md font-bold leading-snug">Bias in ML models</h3>
+          <p class="mt-xs max-w-measure text-base text-ink-2">Detecting and mitigating bias in training data and deployed systems.</p>
+        </li>
+        <li class="border border-rule p-lg">
+          <span class="text-sm tracking-widest text-muted">02</span>
+          <h3 class="mt-sm font-display text-md font-bold leading-snug">Fairness in AI and ML</h3>
+          <p class="mt-xs max-w-measure text-base text-ink-2">Definitions, metrics, and fairness-aware algorithms.</p>
+        </li>
+        <li class="border border-rule p-lg">
+          <span class="text-sm tracking-widest text-muted">03</span>
+          <h3 class="mt-sm font-display text-md font-bold leading-snug">Ethical implications</h3>
+          <p class="mt-xs max-w-measure text-base text-ink-2">Ethical considerations and societal impact of unfair software.</p>
+        </li>
+        <li class="border border-rule p-lg md:col-span-2 lg:col-span-2">
+          <span class="text-sm tracking-widest text-muted">04</span>
+          <h3 class="mt-sm font-display text-md font-bold leading-snug">Transparency and accountability</h3>
+          <p class="mt-xs max-w-measure text-base text-ink-2">Explainability, auditing, and accountability mechanisms.</p>
+        </li>
+        <li class="border border-rule p-lg">
+          <span class="text-sm tracking-widest text-muted">05</span>
+          <h3 class="mt-sm font-display text-md font-bold leading-snug">Data collection and preprocessing</h3>
+          <p class="mt-xs max-w-measure text-base text-ink-2">Unbiased, representative data and fairness-aware preprocessing.</p>
+        </li>
+        <li class="border border-rule p-lg">
+          <span class="text-sm tracking-widest text-muted">06</span>
+          <h3 class="mt-sm font-display text-md font-bold leading-snug">Fairness in HCI</h3>
+          <p class="mt-xs max-w-measure text-base text-ink-2">Inclusive interface design and user trust in fair AI.</p>
+        </li>
+        <li class="border border-rule p-lg">
+          <span class="text-sm tracking-widest text-muted">07</span>
+          <h3 class="mt-sm font-display text-md font-bold leading-snug">Fairness in the SDLC</h3>
+          <p class="mt-xs max-w-measure text-base text-ink-2">Integrating fairness checks across the development process.</p>
+        </li>
+        <li class="border border-rule p-lg lg:col-span-2">
+          <span class="text-sm tracking-widest text-muted">08</span>
+          <h3 class="mt-sm font-display text-md font-bold leading-snug">Evaluating and benchmarking fairness</h3>
+          <p class="mt-xs max-w-measure text-base text-ink-2">Datasets, benchmarks, and comparative studies.</p>
+        </li>
+        <li class="border border-rule p-lg md:col-span-2 lg:col-span-1">
+          <span class="text-sm tracking-widest text-muted">09</span>
+          <h3 class="mt-sm font-display text-md font-bold leading-snug">Software fairness debt</h3>
+          <p class="mt-xs max-w-measure text-base text-ink-2">Measuring, managing, and remediating fairness debt.</p>
+        </li>
+        <li class="border border-rule p-lg md:col-span-2 lg:col-span-3">
+          <span class="text-sm tracking-widest text-muted">10</span>
+          <h3 class="mt-sm font-display text-md font-bold leading-snug">Fairness in LLM-based and agentic systems</h3>
+          <p class="mt-xs max-w-measure text-base text-ink-2">Bias in coding/requirements agents and multi-agent decision-making.</p>
+        </li>
+      </ol>
     </section>
 
-    <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[1.1fr_1fr]">
-      <!-- Important dates -->
-      <section id="dates" class="rounded-3xl border border-gray-800 bg-gray-800/60 p-6 shadow-sm sm:p-8">
-        <h2 class="mb-5 text-lg font-semibold">Important dates</h2>
-        <ul class="divide-y divide-gray-700">
-          <li class="flex items-center justify-between py-3">
-            <span class="text-sm text-gray-300">Abstract submission (mandatory)</span>
-            <span class="rounded-full bg-purple-900/40 px-3 py-1 text-xs font-semibold text-purple-300">19 Oct 2026</span>
-          </li>
-          <li class="flex items-center justify-between py-3">
-            <span class="text-sm text-gray-300">Paper submission deadline</span>
-            <span class="rounded-full bg-purple-900/40 px-3 py-1 text-xs font-semibold text-purple-300">23 Oct 2026</span>
-          </li>
-          <li class="flex items-center justify-between py-3">
-            <span class="text-sm text-gray-300">Notifications</span>
-            <span class="rounded-full bg-purple-900/40 px-3 py-1 text-xs font-semibold text-purple-300">08 Dec 2026</span>
-          </li>
-          <li class="flex items-center justify-between py-3">
-            <span class="text-sm text-gray-300">Author registration deadline</span>
-            <span class="rounded-full bg-purple-900/40 px-3 py-1 text-xs font-semibold text-purple-300">08 Jan 2027</span>
-          </li>
-          <li class="flex items-center justify-between py-3">
-            <span class="text-sm text-gray-300">Camera-ready deadline</span>
-            <span class="rounded-full bg-purple-900/40 px-3 py-1 text-xs font-semibold text-purple-300">08 Jan 2027</span>
-          </li>
-        </ul>
-      </section>
+    <!-- Important dates · F4 as an evenly-spaced timeline (see .u-timeline in css/style.css) -->
+    <section id="dates" class="mx-auto w-full max-w-page px-gutter pb-3xl pt-2xl">
+      <div>
+        <span aria-hidden="true" class="block h-3xs w-lg bg-accent"></span>
+        <h2 class="mt-sm font-display text-xl font-bold">Important dates</h2>
+      </div>
 
-      <!-- Submission types -->
-      <section id="submit" class="rounded-3xl border border-gray-800 bg-gray-800/60 p-6 shadow-sm sm:p-8">
-        <h2 class="mb-5 text-lg font-semibold">Submissions</h2>
-        <div class="space-y-3">
-          <div class="rounded-2xl border border-gray-700 p-4">
-            <div class="flex items-center justify-between">
-              <span class="text-sm font-semibold text-gray-100">Full paper</span>
-              <span class="text-xs font-medium text-purple-300">5–8 pages</span>
-            </div>
-            <p class="mt-1 text-xs text-gray-400">Original research on the workshop's topics.</p>
-          </div>
-          <div class="rounded-2xl border border-gray-700 p-4">
-            <div class="flex items-center justify-between">
-              <span class="text-sm font-semibold text-gray-100">Short paper</span>
-              <span class="text-xs font-medium text-purple-300">4 pages</span>
-            </div>
-            <p class="mt-1 text-xs text-gray-400">Visions, novel ideas, and experience reports.</p>
-          </div>
-          <div class="rounded-2xl border border-gray-700 p-4">
-            <div class="flex items-center justify-between">
-              <span class="text-sm font-semibold text-gray-100">Position paper</span>
-              <span class="text-xs font-medium text-purple-300">2 pages</span>
-            </div>
-            <p class="mt-1 text-xs text-gray-400">Forward-looking perspectives on software fairness.</p>
-          </div>
-        </div>
-        <p class="mt-4 text-xs text-gray-500">All submissions undergo double-anonymous peer review, assessing soundness, significance, novelty, verifiability, and presentation quality.</p>
-      </section>
-    </div>
-        <!-- Submission instructions -->
-    <section id="instructions" class="mt-6 rounded-3xl border border-gray-800 bg-gray-800/60 p-6 shadow-sm sm:p-8">
-      <div class="mb-5 flex items-center justify-between gap-4">
-        <h2 class="text-lg font-semibold">Submission instructions</h2>
-        <span class="text-xs font-medium uppercase tracking-wide text-gray-500">Same policies as SANER 2027</span>
-      </div>
-      <p class="text-sm text-gray-400">FAIRNESS 2027 follows the same submission, review, and publication policies as the SANER 2027 main conference. Please review these carefully before submitting.</p>
- 
-      <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <div class="rounded-2xl border border-gray-700 p-4">
-          <p class="text-sm font-semibold text-gray-100">Formatting</p>
-          <p class="mt-1 text-xs text-gray-400">PDF only, IEEE Conference Proceedings format: 24pt title, 10pt body text. LaTeX authors must use <code class="text-purple-300">\documentclass[10pt,conference]{IEEEtran}</code> (no <code class="text-purple-300">compsoc</code>/<code class="text-purple-300">compsocconf</code> option). Papers must not have been previously published or be under concurrent review elsewhere.</p>
-        </div>
-        <div class="rounded-2xl border border-gray-700 p-4">
-          <p class="text-sm font-semibold text-gray-100">Double-anonymous review</p>
-          <p class="mt-1 text-xs text-gray-400">Omit author names, affiliations, and identifying acknowledgments. Cite your own prior work in the third person. Anonymize project names, repository links, and organization names that could reveal identity. Submissions violating these rules are desk-rejected without review.</p>
-        </div>
-        <div class="rounded-2xl border border-gray-700 p-4">
-          <p class="text-sm font-semibold text-gray-100">Use of generative AI</p>
-          <p class="mt-1 text-xs text-gray-400">Submissions must comply with the IEEE Submission and Peer Review Policy and the ACM Policy on Authorship, including their provisions on the use of generative AI tools (e.g., ChatGPT).</p>
-        </div>
-        <div class="rounded-2xl border border-gray-700 p-4">
-          <p class="text-sm font-semibold text-gray-100">Open science</p>
-          <p class="mt-1 text-xs text-gray-400">We encourage disclosing anonymized data and artifacts to support reproducibility. Papers should include a Data Availability statement after the conclusions, describing how artifacts can be accessed or why this is not possible.</p>
-        </div>
-      </div>
- 
-      <p class="mt-5 text-xs text-gray-500">Accepted papers are included in the IEEE Digital Library as part of the SANER 2027 companion proceedings, provided at least one author registers (full, non-student registration) and presents the paper. The author list and title cannot be changed after acceptance, except for title clarifications approved by the workshop chairs.</p>
+      <ol class="u-timeline mt-xl">
+        <li style="--pos: 4%; --tier: 0">
+          <span class="block text-md font-medium text-accent u-tnum">19 Oct 2026</span>
+          <span class="mt-2xs block text-base text-ink-2 lg:text-sm">Abstract submission (mandatory)</span>
+        </li>
+        <li style="--pos: 34.67%; --tier: 0" data-align="center">
+          <span class="block text-md font-medium text-accent u-tnum">23 Oct 2026</span>
+          <span class="mt-2xs block text-base text-ink-2 lg:text-sm">Paper submission deadline</span>
+        </li>
+        <li style="--pos: 65.33%; --tier: 0" data-align="center">
+          <span class="block text-md font-medium text-accent u-tnum">08 Dec 2026</span>
+          <span class="mt-2xs block text-base text-ink-2 lg:text-sm">Notifications</span>
+        </li>
+        <li style="--pos: 96%; --tier: 0" data-align="end">
+          <span class="block text-md font-medium text-accent u-tnum">08 Jan 2027</span>
+          <span class="mt-2xs block text-base text-ink-2 lg:text-sm">Author registration deadline</span>
+        </li>
+        <li style="--pos: 96%; --tier: 1" data-align="end">
+          <span class="block text-md font-medium text-accent u-tnum">08 Jan 2027</span>
+          <span class="mt-2xs block text-base text-ink-2 lg:text-sm">Camera-ready deadline</span>
+        </li>
+      </ol>
     </section>
+
+    <!-- Submission types · T4 Numbered stat strip -->
+    <section id="submit" class="mx-auto w-full max-w-page px-gutter pb-2xl pt-xl">
+      <div>
+        <span aria-hidden="true" class="block h-3xs w-lg bg-accent"></span>
+        <h2 class="mt-sm font-display text-xl font-bold">Submissions</h2>
+      </div>
+
+      <ul class="mt-xl grid gap-x-xl gap-y-lg sm:grid-cols-3">
+        <li class="border-t border-rule pt-md">
+          <p class="font-display text-xl font-bold leading-none text-accent u-tnum">5&ndash;8 pages</p>
+          <h3 class="mt-md text-base font-medium text-ink">Full paper</h3>
+          <p class="mt-2xs text-base text-ink-2">Original research on the workshop&rsquo;s topics.</p>
+        </li>
+        <li class="border-t border-rule pt-md">
+          <p class="font-display text-xl font-bold leading-none text-accent u-tnum">4 pages</p>
+          <h3 class="mt-md text-base font-medium text-ink">Short paper</h3>
+          <p class="mt-2xs text-base text-ink-2">Visions, novel ideas, and experience reports.</p>
+        </li>
+        <li class="border-t border-rule pt-md">
+          <p class="font-display text-xl font-bold leading-none text-accent u-tnum">2 pages</p>
+          <h3 class="mt-md text-base font-medium text-ink">Position paper</h3>
+          <p class="mt-2xs text-base text-ink-2">Forward-looking perspectives on software fairness.</p>
+        </li>
+      </ul>
+
+      <p class="mt-xl max-w-measure text-base text-muted">All submissions undergo double-anonymous peer review, assessing soundness, significance, novelty, verifiability, and presentation quality.</p>
+    </section>
+
+    <!-- Submission instructions -->
+    <section id="instructions" class="mx-auto w-full max-w-page px-gutter pb-2xl pt-3xl">
+      <div>
+        <span aria-hidden="true" class="block h-3xs w-lg bg-accent"></span>
+        <h2 class="mt-sm font-display text-xl font-bold">Submission instructions</h2>
+        <p class="mt-2xs text-xs uppercase text-muted">Same policies as SANER 2027</p>
+      </div>
+
+      <p class="mt-lg max-w-measure text-md text-ink-2">FAIRNESS 2027 follows the same submission, review, and publication policies as the SANER 2027 main conference. Please review these carefully before submitting.</p>
+
+      <!-- 2×2, separated by a top rule per block and a wide gutter. No internal hairlines:
+           the four blocks are unequal height, so a border-cross never lines up.
+           Two columns only from 64rem — at 40rem the column is 34ch, under the 45ch measure
+           floor. Each paragraph also caps at 65ch so single-column mode doesn't run long. -->
+      <div class="mt-xl grid gap-x-2xl gap-y-xl lg:grid-cols-2">
+        <div class="border-t border-rule pt-md">
+          <h3 class="font-display text-md font-bold">Formatting</h3>
+          <p class="mt-sm max-w-measure text-base text-ink-2">PDF only, IEEE Conference Proceedings format: 24pt title, 10pt body text. LaTeX authors must use <code class="u-code text-sm text-ink">\documentclass[10pt,conference]{IEEEtran}</code> (no <code class="u-code text-sm text-ink">compsoc</code>/<code class="u-code text-sm text-ink">compsocconf</code> option). Papers must not have been previously published or be under concurrent review elsewhere.</p>
+        </div>
+        <div class="border-t border-rule pt-md">
+          <h3 class="font-display text-md font-bold">Double-anonymous review</h3>
+          <p class="mt-sm max-w-measure text-base text-ink-2">Omit author names, affiliations, and identifying acknowledgments. Cite your own prior work in the third person. Anonymize project names, repository links, and organization names that could reveal identity. Submissions violating these rules are desk-rejected without review.</p>
+        </div>
+        <div class="border-t border-rule pt-md">
+          <h3 class="font-display text-md font-bold">Use of generative AI</h3>
+          <p class="mt-sm max-w-measure text-base text-ink-2">Submissions must comply with the IEEE Submission and Peer Review Policy and the ACM Policy on Authorship, including their provisions on the use of generative AI tools (e.g., ChatGPT).</p>
+        </div>
+        <div class="border-t border-rule pt-md">
+          <h3 class="font-display text-md font-bold">Open science</h3>
+          <p class="mt-sm max-w-measure text-base text-ink-2">We encourage disclosing anonymized data and artifacts to support reproducibility. Papers should include a Data Availability statement after the conclusions, describing how artifacts can be accessed or why this is not possible.</p>
+        </div>
+      </div>
+
+      <p class="mt-xl max-w-prose border-t border-rule pt-md text-base text-muted">Accepted papers are included in the IEEE Digital Library as part of the SANER 2027 companion proceedings, provided at least one author registers (full, non-student registration) and presents the paper. The author list and title cannot be changed after acceptance, except for title clarifications approved by the workshop chairs.</p>
+    </section>
+
     <!-- Organizing committee -->
-    <section id="organizers" class="mt-6 rounded-3xl border border-gray-800 bg-gray-800/60 p-6 shadow-sm sm:p-8">
-      <h2 class="mb-5 text-lg font-semibold">Organizing committee</h2>
-      <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <div class="rounded-2xl border border-gray-700 p-5 text-center">
-          <img src="images/voria.jpg" alt="Gianmario Voria" class="mx-auto h-20 w-20 rounded-full object-cover ring-2 ring-purple-800/60">
-          <p class="mt-3 text-sm font-semibold text-gray-100">Gianmario Voria</p>
-          <p class="text-xs text-gray-400">University of Salerno, Italy</p>
-          <a href="mailto:gvoria@unisa.it" class="mt-2 inline-block text-xs font-medium text-purple-400 hover:text-purple-300">gvoria@unisa.it</a>
-        </div>
-        <div class="rounded-2xl border border-gray-700 p-5 text-center">
-          <img src="images/qin.jpg" alt="Qiaolin Qin" class="mx-auto h-20 w-20 rounded-full object-cover ring-2 ring-purple-800/60">
-          <p class="mt-3 text-sm font-semibold text-gray-100">Qiaolin Qin</p>
-          <p class="text-xs text-gray-400">Polytechnique Montréal, Canada</p>
-          <a href="mailto:qiaolin.qin@etud.polymtl.ca" class="mt-2 inline-block text-xs font-medium text-purple-400 hover:text-purple-300">qiaolin.qin@etud.polymtl.ca</a>
-        </div>
-        <div class="rounded-2xl border border-gray-700 p-5 text-center">
-          <img src="images/baldassarre.jpg" alt="Maria Teresa Baldassarre" class="mx-auto h-20 w-20 rounded-full object-cover ring-2 ring-purple-800/60">
-          <p class="mt-3 text-sm font-semibold text-gray-100">Maria Teresa Baldassarre</p>
-          <p class="text-xs text-gray-400">University of Bari, Italy</p>
-          <a href="mailto:mariateresa.baldassarre@uniba.it" class="mt-2 inline-block text-xs font-medium text-purple-400 hover:text-purple-300">mariateresa.baldassarre@uniba.it</a>
-        </div>
+    <section id="organizers" class="mx-auto w-full max-w-page px-gutter pb-2xl pt-3xl">
+      <div>
+        <span aria-hidden="true" class="block h-3xs w-lg bg-accent"></span>
+        <h2 class="mt-sm font-display text-xl font-bold">Organizing committee</h2>
       </div>
 
-      <h3 class="mb-4 mt-8 text-xs font-semibold uppercase tracking-wide text-gray-500">Web and Publicity Chair</h3>
-      <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <!-- TODO: fill in Web and Publicity Chair -->
-        <div class="rounded-2xl border border-dashed border-gray-700 p-5 text-center">
-          <img src="images/bavaro.png" alt="Vito Bavaro" class="mx-auto h-20 w-20 rounded-full object-cover ring-2 ring-purple-800/60">
-          <p class="mt-3 text-sm font-semibold text-gray-100">Vito Bavaro</p>
-          <p class="text-xs text-gray-400">University of Bari, Italy</p>
-          <a href="mailto:v.bavaro4@phd.uniba.it" class="mt-2 inline-block text-xs font-medium text-purple-400 hover:text-purple-300">v.bavaro4@phd.uniba.it</a>
-        </div>
-      </div>
-    </section>
-    <!-- Program committee -->
-    <section id="program-committee" class="mt-6 rounded-3xl border border-gray-800 bg-gray-800/60 p-6 shadow-sm sm:p-8">
-      <div class="mb-5 flex items-center justify-between gap-4">
-        <h2 class="text-lg font-semibold">Program committee</h2>
-        <span class="text-xs font-medium uppercase tracking-wide text-gray-500">To be announced</span>
-      </div>
-      <!-- TODO: replace with confirmed PC members -->
-      <ul class="space-y-2">
-        <li class="text-sm text-gray-400"><span class="text-gray-200">TBD</span>, TBD</li>
+      <ul class="mt-xl grid gap-x-xl gap-y-xl sm:grid-cols-3">
+        <li class="border-t border-rule pt-lg">
+          <img src="images/voria.webp" alt="Gianmario Voria" width="128" height="128" loading="lazy" class="h-32 w-32 border border-rule object-cover">
+          <h3 class="mt-md font-display text-md font-bold">Gianmario Voria</h3>
+          <p class="mt-3xs text-base text-muted">University of Salerno, Italy</p>
+          <a href="mailto:gvoria@unisa.it" class="u-link mt-sm inline-block break-all text-sm">gvoria@unisa.it</a>
+        </li>
+        <li class="border-t border-rule pt-lg">
+          <img src="images/qin.webp" alt="Qiaolin Qin" width="128" height="128" loading="lazy" class="h-32 w-32 border border-rule object-cover">
+          <h3 class="mt-md font-display text-md font-bold">Qiaolin Qin</h3>
+          <p class="mt-3xs text-base text-muted">Polytechnique Montr&eacute;al, Canada</p>
+          <a href="mailto:qiaolin.qin@etud.polymtl.ca" class="u-link mt-sm inline-block break-all text-sm">qiaolin.qin@etud.polymtl.ca</a>
+        </li>
+        <li class="border-t border-rule pt-lg">
+          <img src="images/baldassarre.webp" alt="Maria Teresa Baldassarre" width="128" height="128" loading="lazy" class="h-32 w-32 border border-rule object-cover">
+          <h3 class="mt-md font-display text-md font-bold">Maria Teresa Baldassarre</h3>
+          <p class="mt-3xs text-base text-muted">University of Bari, Italy</p>
+          <a href="mailto:mariateresa.baldassarre@uniba.it" class="u-link mt-sm inline-block break-all text-sm">mariateresa.baldassarre@uniba.it</a>
+        </li>
+      </ul>
+
+      <h3 class="mt-2xl text-xs uppercase text-muted">Web and Publicity Chair</h3>
+      <!-- TODO: fill in Web and Publicity Chair -->
+      <ul class="mt-md grid gap-x-xl gap-y-xl sm:grid-cols-3">
+        <li class="border-t border-rule pt-lg">
+          <img src="images/bavaro.webp" alt="Vito Bavaro" width="128" height="128" loading="lazy" class="h-32 w-32 border border-rule object-cover">
+          <h4 class="mt-md font-display text-md font-bold">Vito Bavaro</h4>
+          <p class="mt-3xs text-base text-muted">University of Bari, Italy</p>
+          <a href="mailto:v.bavaro4@phd.uniba.it" class="u-link mt-sm inline-block break-all text-sm">v.bavaro4@phd.uniba.it</a>
+        </li>
       </ul>
     </section>
 
-    <!-- Contact / previous editions -->
-    <section id="contact" class="mt-6 rounded-3xl border border-gray-800 bg-gray-800/60 p-6 shadow-sm sm:p-8">
-      <h2 class="mb-3 text-lg font-semibold">Contact</h2>
-      <p class="text-sm text-gray-400">Questions about the workshop, submissions, or the program can be sent to any of the organizers above</p>
+    <!-- Program committee -->
+    <section id="program-committee" class="mx-auto w-full max-w-page px-gutter pb-xl pt-xl">
+      <div>
+        <span aria-hidden="true" class="block h-3xs w-lg bg-accent"></span>
+        <h2 class="mt-sm font-display text-xl font-bold">Program committee</h2>
+        <p class="mt-2xs text-xs uppercase text-muted">To be announced</p>
+      </div>
+      <!-- TODO: replace with confirmed PC members -->
+      <ul class="mt-lg border-t border-rule pt-md">
+        <li class="text-base text-muted"><span class="text-ink">TBD</span>, TBD</li>
+      </ul>
+    </section>
+
+    <!-- Contact · same head rhythm, same body size (text-base) and same mt-lg as every other
+         section. It was running text-md at pt-xl, which made it read as a different kind of
+         block sitting closer to the section above than anything else on the page. -->
+    <section id="contact" class="mx-auto w-full max-w-page px-gutter pb-3xl pt-2xl">
+      <div>
+        <span aria-hidden="true" class="block h-3xs w-lg bg-accent"></span>
+        <h2 class="mt-sm font-display text-xl font-bold">Contact</h2>
+      </div>
+      <p class="mt-lg max-w-measure text-base text-ink-2">Questions about the workshop, submissions, or the program can be sent to any of the organizers above</p>
     </section>
 
   </main>
 
-  <footer class="pb-8 text-center text-[11px] italic text-gray-500">
-    FAIRNESS 2027 &middot; co-located with SANER 2027
+  <!-- Footer · Ft1 Mast-headed -->
+  <footer class="border-t border-rule">
+    <div class="mx-auto flex w-full max-w-page flex-col gap-2xs px-gutter pb-2xl pt-lg sm:flex-row sm:items-baseline sm:justify-between sm:gap-lg">
+      <p class="font-display text-xl font-bold leading-none">FAIRNESS 2027</p>
+      <p class="text-base text-muted">&middot; co-located with SANER 2027</p>
+    </div>
   </footer>
 
 </body>

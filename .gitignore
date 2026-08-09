@@ -1,0 +1,19 @@
+# Local AI-tooling config — not part of the published site
+.claude/
+.hallmark/
+
+# NOTE: this is broad. It currently catches skills-lock.json, but it will also
+# silently ignore any JSON the site itself might need later (a DTCG token export,
+# a structured-data file). Narrow it to `skills-lock.json` if that day comes.
+*.json
+
+# macOS Finder metadata — never belongs in a repo
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Editor scratch
+*.swp
+*~
+.vscode/
+.idea/
